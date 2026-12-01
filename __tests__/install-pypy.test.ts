@@ -380,7 +380,12 @@ describe('installPyPy', () => {
     expect(spyDownloadTool).toHaveBeenCalled();
     expect(spyExistsSync).toHaveBeenCalled();
     expect(spyCacheDir).toHaveBeenCalled();
-    expect(spyExec).toHaveBeenCalled();
+    const pythonLocation = utils.getBinaryDirectory(
+      path.join(toolDir, 'PyPy', '3.6.12', architecture)
+    );
+    expect(spyExec).toHaveBeenCalledWith(
+      `${pythonLocation}/python -m pip install --upgrade --force-reinstall --only-binary :all: pip`
+    );
   });
 
   it('found and install PyPy, pre-release fallback', async () => {
